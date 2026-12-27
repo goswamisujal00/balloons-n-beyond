@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balloons N Beyond — Cake, Hamper, Decoration, Bouquet</title>
+<meta name="description" content="Kal birthday hai? Same-day delivery in Rajkot, Ahmedabad, Junagadh. Arch Hamper, cakes, bouquets from ₹650.">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+:root{--ink:#1d1025;--mut:#7a6b82;--pink:#e91e63;--gold:#c99700;--bg:#fff8f5;--card:#fff;--line:#f0e2ea}
+body{background:var(--bg);color:var(--ink)}
+.top{background:#1d1025;color:#fff;text-align:center;padding:8px;font-size:13px}
+.top b{color:#ffd54f}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 5%}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--pink)}
+nav{margin-left:auto;display:flex;gap:18px;font-size:14px}nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.cartbtn{background:var(--pink);color:#fff;border:0;padding:10px 18px;border-radius:24px;font-weight:800;cursor:pointer}
+.hero{background:linear-gradient(120deg,#2b0f3a,#7b1e5a 55%,#e91e63);color:#fff;padding:56px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.05}.hero h1 em{color:#ffd54f;font-style:normal}
+.hero p{margin:16px 0 22px;opacity:.92;font-size:17px}
+.hero img{width:100%;border-radius:20px;box-shadow:0 20px 50px #0006;aspect-ratio:4/3;object-fit:cover}
+.cta{background:#ffd54f;border:0;padding:14px 26px;border-radius:28px;font-weight:900;font-size:16px;cursor:pointer}
+.trust{display:flex;gap:24px;flex-wrap:wrap;padding:14px 5%;background:#fff;font-size:13px;font-weight:700;border-bottom:1px solid var(--line)}
+.qualify{margin:22px 5%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 30px #e91e6312}
+.qualify h2{font-size:18px;margin-bottom:12px}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+select,input,textarea{width:100%;margin-top:6px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff}
+.pills{display:flex;gap:10px;flex-wrap:wrap;padding:6px 5%}
+.pill{border:1.5px solid var(--line);background:#fff;padding:9px 18px;border-radius:22px;font-weight:800;cursor:pointer}
+.pill.on{background:var(--ink);color:#fff}
+.sec{padding:22px 5%}.sec h2{font-size:26px}.sec .sub{color:var(--mut);margin:4px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #1d10251c}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .b{padding:14px}.badge{display:inline-block;background:#fff0f6;color:var(--pink);font-size:11px;font-weight:900;padding:3px 9px;border-radius:12px}
+.card h3{margin:8px 0 4px;font-size:17px}.card p{color:var(--mut);font-size:13px;min-height:34px}
+.price{font-size:20px;font-weight:900;margin:10px 0}.price s{color:var(--mut);font-size:14px;font-weight:600}
+.add{width:100%;background:var(--pink);color:#fff;border:0;padding:12px;border-radius:12px;font-weight:900;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:40px}
+.drawer{position:fixed;inset:0;background:#0008;z-index:40;display:none}.drawer.open{display:block}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(430px,94vw);background:#fff;overflow:auto;padding:20px}
+.panel h2{display:flex;justify-content:space-between}.x{border:0;background:none;font-size:22px;cursor:pointer}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:900;cursor:pointer}
+.tot{padding:14px 0;font-size:15px}.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.tot .grand{font-size:19px;font-weight:900}.green{color:#0a7d42;font-weight:800}
+.order{width:100%;background:#25d366;color:#fff;border:0;padding:15px;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
+footer{background:#1d1025;color:#d9cbe2;padding:36px 5%;font-size:14px;line-height:1.7}
+footer b{color:#fff}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr 1fr}nav{display:none}}
+</style></head><body>
+<div class="top">Kal birthday hai? <b>Same-day delivery available</b> · ₹100–₹200 OFF advance booking par</div>
+<header><div class="logo">Balloons <span>N</span> Beyond</div>
+<nav><a href="#shop">Shop</a><a href="#qualify">Occasion</a><a href="admin.html">Admin</a></nav>
+<button class="cartbtn" onclick="openCart()">Cart (<span id="cc">0</span>)</button></header>
+
+<section class="hero"><div>
+<h1>Celebration ka sab kuch, <em>ek jagah.</em></h1>
+<p>Arch Hamper, designer cakes, bouquets aur decoration — Rajkot, Ahmedabad aur Junagadh mein same-day delivery. Price pehle, surprise baad mein nahi.</p>
+<button class="cta" onclick="document.getElementById('qualify').scrollIntoView({behavior:'smooth'})">Apna celebration chuno →</button>
+</div><img src="assets/signature.jpg" alt="Balloons N Beyond signature hamper"></section>
+<div class="trust"><span>✓ Same-day delivery</span><span>✓ 50% advance se booking confirm</span><span>✓ Handmade, fresh order par</span><span>✓ WhatsApp support 95100 77365</span></div>
+
+<section class="qualify" id="qualify"><h2>Pehle batao — kiske liye, kab, kahan?</h2>
+<div class="qgrid">
+<div><label>City</label><select id="qcity"><option value="">Sab city</option><option>Rajkot</option><option>Ahmedabad</option><option>Junagadh</option></select></div>
+<div><label>Occasion</label><select id="qocc"><option value="">Sab occasion</option><option>Birthday</option><option>Anniversary</option><option>Baby Shower</option><option>New Year</option><option>Just Because</option></select></div>
+<div><label>Category</label><select id="qcat"><option value="">Sab category</option><option>Hamper</option><option>Cake</option><option>Decoration</option><option>Bouquet</option><option>Combo</option></select></div>
+<div><label>Date</label><input type="date" id="qdate"></div>
+</div></section>
+
+<div class="pills" id="pills"></div>
+<section class="sec" id="shop"><h2 id="shopTitle">Bestsellers</h2><p class="sub" id="shopSub">Tumhare occasion ke hisaab se relevant designs.</p>
+<div class="grid" id="grid"></div><div class="empty" id="empty" style="display:none">Is combination mein abhi design nahi hai — WhatsApp par poochho, custom ban jayega.</div></section>
+
+<footer><b>Balloons N Beyond</b> · Rajkot | Ahmedabad | Junagadh<br>
+WhatsApp: 95100 77365 · 50% advance booking confirm, balance delivery/setup se pehle. Same-day order 100% upfront.<br>
+Handmade product reference photo se thoda alag ho sakta hai. Cancellation par cash refund nahi, store credit (costs katke).</footer>
+
+<div class="drawer" id="drawer"><div class="panel">
+<h2>Your Cart <button class="x" onclick="closeCart()">✕</button></h2>
+<div id="items"></div>
+<div class="tot" id="tot"></div>
+<label>Naam</label><input id="cname" placeholder="Customer naam">
+<label style="display:block;margin-top:10px">Phone</label><input id="cphone" placeholder="10-digit mobile">
+<label style="display:block;margin-top:10px">Address / Note</label><textarea id="caddr" rows="2" placeholder="Delivery address, cake par naam, etc."></textarea>
+<button class="order" onclick="placeOrder()">WhatsApp par Order Confirm Karo</button>
+<p style="font-size:12px;color:#7a6b82;margin-top:8px">Order WhatsApp par jayega aur admin panel mein save hoga. Advance payment link wahi milega.</p>
+</div></div>
+
+<script>
+const P=[
+{id:'arch',name:'Balloon Arch Hamper',cat:'Hamper',price:1999,mrp:2500,img:'assets/hamper.jpg',badge:'Signature',desc:'Poora birthday ek tray mein — arch, photo, lights.',occ:['Birthday','Anniversary','Baby Shower','New Year','Just Because']},
+{id:'rose',name:'Rose Petal Cake Box',cat:'Cake',price:1999,mrp:2499,img:'assets/cakes.jpg',badge:'Viral',desc:'Pull-up rose petal surprise cake box.',occ:['Birthday','Anniversary','Just Because']},
+{id:'box',name:'Birthday Hamper Box',cat:'Hamper',price:999,mrp:1300,img:'assets/hamper.jpg',badge:'Value',desc:'Chocolates, photos aur surprises bhara box.',occ:['Birthday','Just Because','New Year']},
+{id:'aes',name:'Aesthetic Cakes',cat:'Cake',price:650,mrp:950,img:'assets/cakes.jpg',badge:'From ₹650',desc:'Bento aur aesthetic designer cakes, fresh bane.',occ:['Birthday','Anniversary','Baby Shower','Just Because']},
+{id:'ring',name:'Photo Ring Cake',cat:'Cake',price:1999,mrp:2499,img:'assets/photo-ring.jpg',badge:'Photo Cake',desc:'Tumhari photo, ring design aur fresh flowers.',occ:['Birthday','Anniversary']},
+{id:'combo',name:'Celebration Combo',cat:'Combo',price:3500,mrp:4200,img:'assets/signature.jpg',badge:'Best Value',desc:'Arch Hamper + Cake + Bouquet + LED letter.',occ:['Birthday','Anniversary','New Year','Baby Shower']},
+{id:'cb',name:'Cake + Bouquet Combo',cat:'Combo',price:999,mrp:1299,img:'assets/cakes.jpg',badge:'Combo',desc:'Cake ke saath fresh flower bouquet.',occ:['Birthday','Anniversary','Just Because','New Year']},
+{id:'decor',name:'Balloon Decoration',cat:'Decoration',price:1999,mrp:2999,img:'assets/signature.jpg',badge:'Setup Included',desc:'Room/venue decoration, team aake setup karegi.',occ:['Birthday','Anniversary','Baby Shower','New Year']},
+{id:'bouq',name:'Fresh Flower Bouquet',cat:'Bouquet',price:499,mrp:699,img:'assets/hamper.jpg',badge:'Fresh',desc:'Roz ke fresh flowers, custom wrapping.',occ:['Birthday','Anniversary','Just Because','New Year','Baby Shower']},
+];
+let cart=JSON.parse(localStorage.getItem('bb_cart')||'{}');
+const $=id=>document.getElementById(id);
+const cats=['All','Hamper','Cake','Decoration','Bouquet','Combo'];
+$('pills').innerHTML=cats.map(c=>`<button class="pill${c==='All'?' on':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');
+function setCat(c,el){$('qcat').value=c==='All'?'':c;document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');render()}
+['qcity','qocc','qcat','qdate'].forEach(id=>$(id).addEventListener('change',render));
+function render(){
+ const city=$('qcity').value,occ=$('qocc').value,cat=$('qcat').value;
+ const list=P.filter(p=>(!cat||p.cat===cat)&&(!occ||p.occ.includes(occ)));
+ $('shopTitle').textContent=(occ?occ+' ':'')+(cat||'Bestsellers')+(city?' — '+city:'');
+ $('grid').innerHTML=list.map(p=>`<div class="card"><img src="${p.img}" alt="${p.name}"><div class="b">
+ <span class="badge">${p.badge}</span><h3>${p.name}</h3><p>${p.desc}</p>
+ <div class="price">₹${p.price.toLocaleString('en-IN')}/- <s>₹${p.mrp.toLocaleString('en-IN')}</s></div>
+ <button class="add" onclick="add('${p.id}')">Add to Cart</button></div></div>`).join('');
+ $('empty').style.display=list.length?'none':'block';updateCount();
+}
+function add(id){cart[id]=(cart[id]||0)+1;save();openCart()}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];save();renderCart()}
+function save(){localStorage.setItem('bb_cart',JSON.stringify(cart));updateCount()}
+function updateCount(){$('cc').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function totals(){let sub=0;for(const id in cart){sub+=P.find(p=>p.id===id).price*cart[id]}
+ const disc=sub===0?0:(sub>1999?200:100);const total=sub-disc;return{sub,disc,total,adv:Math.round(total/2)}}
+function openCart(){$('drawer').classList.add('open');renderCart()}
+function closeCart(){$('drawer').classList.remove('open')}
+function renderCart(){
+ const ids=Object.keys(cart);
+ $('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return`<div class="item"><div><b>${p.name}</b><br>₹${p.price.toLocaleString('en-IN')} × ${cart[id]}</div>
+ <div class="qty"><button onclick="chg('${id}',-1)">−</button> ${cart[id]} <button onclick="chg('${id}',1)">+</button></div></div>`}).join(''):'<p style="padding:20px 0;color:#7a6b82">Cart khali hai.</p>';
+ const t=totals();
+ $('tot').innerHTML=`<div><span>Subtotal</span><span>₹${t.sub.toLocaleString('en-IN')}</span></div>
+ <div class="green"><span>Advance booking discount</span><span>−₹${t.disc}</span></div>
+ <div class="grand"><span>Total</span><span>₹${t.total.toLocaleString('en-IN')}</span></div>
+ <div><span>Advance (50%)</span><b>₹${t.adv.toLocaleString('en-IN')}</b></div>
+ <div><span>Balance delivery se pehle</span><span>₹${(t.total-t.adv).toLocaleString('en-IN')}</span></div>`;
+}
+async function placeOrder(){
+ if(!Object.keys(cart).length)return alert('Pehle cart mein product add karo.');
+ const name=$('cname').value.trim(),phone=$('cphone').value.trim();
+ if(!name||phone.length<10)return alert('Naam aur sahi phone number daalo.');
+ const t=totals();
+ const order={id:'BB'+Date.now().toString().slice(-6),created_at:new Date().toISOString(),name,phone,
+  city:$('qcity').value||'Not selected',occasion:$('qocc').value||'',date:$('qdate').value||'',
+  address:$('caddr').value.trim(),items:Object.keys(cart).map(id=>({name:P.find(p=>p.id===id).name,price:P.find(p=>p.id===id).price,qty:cart[id]})),
+  subtotal:t.sub,discount:t.disc,total:t.total,advance:t.adv,status:'New'};
+ const orders=JSON.parse(localStorage.getItem('bb_orders')||'[]');orders.unshift(order);
+ localStorage.setItem('bb_orders',JSON.stringify(orders));
+ const cfg=window.BB_CONFIG||{};
+ if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
+   try{await fetch(cfg.supabaseUrl+'/rest/v1/'+cfg.supabaseTable,{method:'POST',
+    headers:{'Content-Type':'application/json',apikey:cfg.supabaseAnonKey,Authorization:'Bearer '+cfg.supabaseAnonKey,Prefer:'return=minimal'},
+    body:JSON.stringify(order)});}catch(e){}
+ }
+ const lines=order.items.map(i=>`• ${i.name} × ${i.qty} — ₹${(i.price*i.qty).toLocaleString('en-IN')}`).join('\n');
+ const msg=`Hello Balloons N Beyond! Order ${order.id}\n${lines}\nDiscount: −₹${t.disc}\nTotal: ₹${t.total.toLocaleString('en-IN')} | Advance 50%: ₹${t.adv.toLocaleString('en-IN')}\nNaam: ${name}\nPhone: ${phone}\nCity: ${order.city} | Occasion: ${order.occasion||'-'} | Date: ${order.date||'-'}\nAddress/Note: ${order.address||'-'}`;
+ cart={};save();closeCart();
+ window.open('https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent(msg),'_blank');
+}
+render();
+</script></body></html>

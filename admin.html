@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BB Admin — Orders</title><script src="config.js"></script>
+<style>*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}body{background:#f7f2f5;color:#1d1025;padding:24px 5%}
+h1{font-size:26px}.sub{color:#7a6b82;margin:6px 0 18px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:#fff;border:1px solid #f0e2ea;border-radius:14px;padding:16px 20px;min-width:150px}
+.stat b{font-size:24px;display:block}.stat span{color:#7a6b82;font-size:12px;font-weight:800;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #f0e2ea;font-size:14px;vertical-align:top}
+th{background:#1d1025;color:#fff}select{padding:7px;border-radius:8px;border:1.5px solid #f0e2ea}
+a.wa{background:#25d366;color:#fff;padding:7px 12px;border-radius:16px;text-decoration:none;font-weight:800;font-size:12px}
+.empty{background:#fff;padding:40px;text-align:center;border-radius:14px;color:#7a6b82}
+button{background:#e91e63;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin-bottom:14px}
+@media(max-width:760px){table{font-size:12px}th:nth-child(4),td:nth-child(4){display:none}}</style></head><body>
+<h1>Balloons N Beyond — Admin Panel</h1>
+<p class="sub">Website orders yahan dikhenge. Supabase connect karne par sab devices ke orders ek jagah (config.js dekho).</p>
+<div class="stats" id="stats"></div>
+<button onclick="load()">Refresh</button>
+<div id="wrap"></div>
+<script>
+let orders=[];
+async function load(){
+ orders=JSON.parse(localStorage.getItem('bb_orders')||'[]');
+ const cfg=window.BB_CONFIG||{};
+ if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
+  try{const r=await fetch(cfg.supabaseUrl+'/rest/v1/'+cfg.supabaseTable+'?select=*&order=created_at.desc',
+   {headers:{apikey:cfg.supabaseAnonKey,Authorization:'Bearer '+cfg.supabaseAnonKey}});
+   if(r.ok){const remote=await r.json();const ids=new Set(orders.map(o=>o.id));
+   remote.forEach(o=>{if(!ids.has(o.id))orders.push(o)});}}catch(e){}
+ }
+ render();
+}
+function render(){
+ const rev=orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+(o.total||0),0);
+ const adv=orders.filter(o=>['Confirmed','Delivered'].includes(o.status)).reduce((a,o)=>a+(o.advance||0),0);
+ document.getElementById('stats').innerHTML=
+  `<div class="stat"><b>${orders.length}</b><span>Total Orders</span></div>
+   <div class="stat"><b>${orders.filter(o=>o.status==='New').length}</b><span>New</span></div>
+   <div class="stat"><b>₹${rev.toLocaleString('en-IN')}</b><span>Order Value</span></div>
+   <div class="stat"><b>₹${adv.toLocaleString('en-IN')}</b><span>Advance (Confirmed)</span></div>`;
+ if(!orders.length){document.getElementById('wrap').innerHTML='<div class="empty">Abhi koi website order nahi aaya. Pehla order aate hi yahan dikhega.</div>';return}
+ document.getElementById('wrap').innerHTML=`<table><tr><th>Order</th><th>Customer</th><th>Items</th><th>City / Date</th><th>Amount</th><th>Status</th><th></th></tr>`+
+ orders.map((o,i)=>`<tr><td><b>${o.id}</b><br>${new Date(o.created_at).toLocaleString('en-IN')}</td>
+ <td>${o.name}<br>${o.phone}<br><small>${o.address||''}</small></td>
+ <td>${(o.items||[]).map(x=>`${x.name} × ${x.qty}`).join('<br>')}</td>
+ <td>${o.city||''}<br>${o.occasion||''} ${o.date||''}</td>
+ <td><b>₹${(o.total||0).toLocaleString('en-IN')}</b><br>Adv ₹${(o.advance||0).toLocaleString('en-IN')}</td>
+ <td><select onchange="setStatus(${i},this.value)">${['New','Advance Pending','Confirmed','Delivered','Cancelled'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select></td>
+ <td><a class="wa" target="_blank" href="https://wa.me/91${String(o.phone).replace(/\D/g,'').slice(-10)}">WhatsApp</a></td></tr>`).join('')+'</table>';
+}
+function setStatus(i,s){orders[i].status=s;localStorage.setItem('bb_orders',JSON.stringify(orders));render()}
+load();
+</script></body></html>
