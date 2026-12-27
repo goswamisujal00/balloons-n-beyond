@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Balloons N Beyond — Node.js store (Express): qualify-first shop, direct UPI payment, orders API, admin panel","engines":{"node":">=18"},"main":"server.js","name":"balloons-n-beyond-store","scripts":{"dev":"node --watch server.js","start":"node server.js"},"type":"commonjs","version":"1.0.0"}
